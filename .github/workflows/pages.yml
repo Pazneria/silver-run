@@ -1,0 +1,39 @@
+name: Deploy Silver Run
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Verify and extract the audited game
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download public-preview-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-pages.tar.gz
+          printf '%s  %s\n' 4f6c0cf3587640f1fe0684a0bb1333b96f5b5811dc0321d057d1abe31e97c8b2 silver-run-pages.tar.gz | sha256sum -c -
+          mkdir site
+          tar --no-same-owner --no-same-permissions -xzf silver-run-pages.tar.gz -C site
+          test -s site/index.html
+          test -z "$(find site -type l -print -quit)"
+      - name: Upload game to Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
