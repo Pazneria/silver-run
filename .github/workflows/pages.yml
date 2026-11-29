@@ -34,6 +34,12 @@ jobs:
           gh release download valley-landmarks-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-valley-12-runtime.tar.gz
           printf '%s  %s\n' a9eeecfca72d2f2655e1f02b9581b99a694c7835951daef55d4032fd73985165 silver-run-valley-12-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-valley-12-runtime.tar.gz -C site
+          gh release download mountain-integration-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-mountain-runtime.tar.gz
+          printf '%s  %s\n' 85b1f47a4a94dd33b13dcb200511d975320d478e7906e095799b9e02fb663081 silver-run-mountain-runtime.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-mountain-runtime.tar.gz -C site
+          test -s site/mountain-city/faultback/buried-seal.mjs
+          test -s site/mountain-city/faultback/local-escape.mjs
+          test -s site/assets/blackglass/silt-rat.glb.bin
           test -s site/valley-places.mjs
           test -s site/east-places/last-pine/refuge.mjs
           test -s site/mountain-city/faultback/nave-encounter.mjs
