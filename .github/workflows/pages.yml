@@ -28,6 +28,10 @@ jobs:
           printf '%s  %s\n' 4f6c0cf3587640f1fe0684a0bb1333b96f5b5811dc0321d057d1abe31e97c8b2 silver-run-pages.tar.gz | sha256sum -c -
           mkdir site
           tar --no-same-owner --no-same-permissions -xzf silver-run-pages.tar.gz -C site
+          gh release download nave-encounter-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-encounter.tar.gz
+          printf '%s  %s\n' d8fb4f49b2f38d83008ac75f11f7907db0033891411f4aac1e4f42d59ca85b01 silver-run-encounter.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-encounter.tar.gz -C site
+          test -s site/mountain-city/faultback/nave-encounter.mjs
           test -s site/index.html
           test -z "$(find site -type l -print -quit)"
       - name: Upload game to Pages
