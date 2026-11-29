@@ -31,6 +31,11 @@ jobs:
           gh release download nave-encounter-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-encounter.tar.gz
           printf '%s  %s\n' d8fb4f49b2f38d83008ac75f11f7907db0033891411f4aac1e4f42d59ca85b01 silver-run-encounter.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-encounter.tar.gz -C site
+          gh release download valley-landmarks-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-valley-12-runtime.tar.gz
+          printf '%s  %s\n' a9eeecfca72d2f2655e1f02b9581b99a694c7835951daef55d4032fd73985165 silver-run-valley-12-runtime.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-valley-12-runtime.tar.gz -C site
+          test -s site/valley-places.mjs
+          test -s site/east-places/last-pine/refuge.mjs
           test -s site/mountain-city/faultback/nave-encounter.mjs
           test -s site/index.html
           test -z "$(find site -type l -print -quit)"
