@@ -40,6 +40,11 @@ jobs:
           gh release download old-bottom-breach-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-old-bottom-runtime.tar.gz
           printf '%s  %s\n' fb03ba3cdbd3c8eadc1b10ac424ea3d5eef8c69ee45b4b41cdeaa45135257f4b silver-run-old-bottom-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-old-bottom-runtime.tar.gz -C site
+          gh release download old-bottom-quarry-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-old-bottom-quarry-runtime.tar.gz
+          printf '%s  %s\n' bf9dce2fd6a925d9f2c583bffc11c4c0f68d03c9a392ba1c6e114d726ff879d9 silver-run-old-bottom-quarry-runtime.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-old-bottom-quarry-runtime.tar.gz -C site
+          test -s site/mountain-city/faultback/quarry-tools.mjs
+          test -s site/mountain-city/faultback/slate-motion.mjs
           test -s site/mountain-city/faultback/old-bottom-incursion.mjs
           test -s site/mountain-city/faultback/old-bottom-720.webm
           test -s site/mountain-city/faultback/buried-seal.mjs
