@@ -37,6 +37,11 @@ jobs:
           gh release download mountain-integration-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-mountain-runtime.tar.gz
           printf '%s  %s\n' 85b1f47a4a94dd33b13dcb200511d975320d478e7906e095799b9e02fb663081 silver-run-mountain-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-mountain-runtime.tar.gz -C site
+          gh release download old-bottom-breach-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-old-bottom-runtime.tar.gz
+          printf '%s  %s\n' fb03ba3cdbd3c8eadc1b10ac424ea3d5eef8c69ee45b4b41cdeaa45135257f4b silver-run-old-bottom-runtime.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-old-bottom-runtime.tar.gz -C site
+          test -s site/mountain-city/faultback/old-bottom-incursion.mjs
+          test -s site/mountain-city/faultback/old-bottom-720.webm
           test -s site/mountain-city/faultback/buried-seal.mjs
           test -s site/mountain-city/faultback/local-escape.mjs
           test -s site/assets/blackglass/silt-rat.glb.bin
