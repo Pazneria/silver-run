@@ -43,6 +43,11 @@ jobs:
           gh release download old-bottom-quarry-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-old-bottom-quarry-runtime.tar.gz
           printf '%s  %s\n' bf9dce2fd6a925d9f2c583bffc11c4c0f68d03c9a392ba1c6e114d726ff879d9 silver-run-old-bottom-quarry-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-old-bottom-quarry-runtime.tar.gz -C site
+          gh release download faultback-continuity-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-faultback-continuity-runtime.tar.gz
+          printf '%s  %s\n' 3ef7abe9df6084d2d7aa2acebbb41f1d30382b65b4025692499c2a6945d646fb silver-run-faultback-continuity-runtime.tar.gz | sha256sum -c -
+          tar --no-same-owner --no-same-permissions -xzf silver-run-faultback-continuity-runtime.tar.gz -C site
+          test -s site/mountain-city/faultback/journey-camera.mjs
+          test -s site/mountain-city/faultback/witness-state.mjs
           test -s site/mountain-city/faultback/quarry-tools.mjs
           test -s site/mountain-city/faultback/slate-motion.mjs
           test -s site/mountain-city/faultback/old-bottom-incursion.mjs
