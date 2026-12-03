@@ -17,6 +17,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out the audited patch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Verify and extract the audited game
@@ -46,6 +50,7 @@ jobs:
           gh release download faultback-continuity-v1 --repo "$GITHUB_REPOSITORY" --pattern silver-run-faultback-continuity-runtime.tar.gz
           printf '%s  %s\n' 3ef7abe9df6084d2d7aa2acebbb41f1d30382b65b4025692499c2a6945d646fb silver-run-faultback-continuity-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-faultback-continuity-runtime.tar.gz -C site
+          bash patches/cloth-pass-1/install.sh site
           test -s site/mountain-city/faultback/journey-camera.mjs
           test -s site/mountain-city/faultback/witness-state.mjs
           test -s site/mountain-city/faultback/quarry-tools.mjs
