@@ -1,6 +1,9 @@
 name: Deploy Silver Run
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [patches/cloth-pass-1/deploy.once]
 permissions:
   contents: read
   pages: write
