@@ -1,0 +1,17 @@
+#combatHud{--ink:#ede5d3;--faint:#c4b8a4;position:fixed;z-index:5;top:4.75rem;right:1.2rem;width:min(19rem,calc(100vw - 2.4rem));padding:.82rem .98rem;color:var(--ink);background:linear-gradient(155deg,#211f1aeF,#13120ff5);border:1px solid #b398695e;border-radius:3px;box-shadow:0 .45rem 1.5rem #0006;font:500 .86rem system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#combatHud[hidden],#combatMark[hidden],#combatHud [hidden]{display:none!important}
+.combat-title,.combat-row{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.combat-title{border-bottom:1px solid #a68c583b;padding-bottom:.42rem;margin-bottom:.47rem}
+.combat-title strong{font-family:Georgia,serif;font-size:1.1rem}
+.combat-row span:last-child,.combat-title span{color:var(--faint)}
+.combat-bar{height:.21rem;background:#ad99952b;border-radius:1px;overflow:hidden;margin:.19rem 0 .45rem}
+.combat-bar i{display:block;height:100%;background:#bc835f;width:0}
+.combat-bar.build i{background:#e3bf75}
+.combat-bar.danger i{background:#e67e67}
+.combat-bar.health i{background:#8ead83}
+#combatHud p{margin:.35rem 0 0;line-height:1.35}
+#combatHud [data-combat=message]:empty{display:none}
+#combatHud [data-combat=controls]{color:var(--faint);font-size:.78rem}
+#combatHud [data-combat=message]{color:#f5d3a0}
+#combatHud [data-combat=reset]{margin-top:.58rem}
+#combatMark{position:fixed;z-index:4;pointer-events:none;width:.65rem;height:.65rem;transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid #f7d68a;box-shadow:0 0 .45rem #0c0905;background:#35241355}

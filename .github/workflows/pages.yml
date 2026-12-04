@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [patches/cloth-pass-1/deploy.once]
+    paths: [patches/cloth-pass-1/deploy.once, patches/timed-combat/deploy.once]
 permissions:
   contents: read
   pages: write
@@ -54,6 +54,8 @@ jobs:
           printf '%s  %s\n' 3ef7abe9df6084d2d7aa2acebbb41f1d30382b65b4025692499c2a6945d646fb silver-run-faultback-continuity-runtime.tar.gz | sha256sum -c -
           tar --no-same-owner --no-same-permissions -xzf silver-run-faultback-continuity-runtime.tar.gz -C site
           bash patches/cloth-pass-1/install.sh site
+          node patches/timed-combat/qa/clock.test.mjs
+          bash patches/timed-combat/install.sh site
           test -s site/mountain-city/faultback/journey-camera.mjs
           test -s site/mountain-city/faultback/witness-state.mjs
           test -s site/mountain-city/faultback/quarry-tools.mjs
